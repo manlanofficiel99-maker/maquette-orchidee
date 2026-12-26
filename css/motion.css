@@ -1,0 +1,46 @@
+/* Mouvement. Tout est derrière .anime, posée par motion.js : sans script ou avec
+   « animations réduites », la page reste celle de style.css. */
+.tresse{background:var(--brume);position:relative;padding:clamp(72px,9vw,130px) var(--marge) 0}
+.tresse h2{font-size:clamp(3.2rem,10.5vw,11rem);line-height:.92;letter-spacing:-.03em}
+.tresse canvas{width:100%;height:46vh}
+.sans-gl .tresse canvas{display:none}
+
+.battant{display:inline-block}
+.battant>span{display:inline-block}
+.anime .battant{overflow:hidden;padding:.08em .04em .18em 0;margin:-.08em -.04em -.18em 0;will-change:transform}
+.anime #b0{transform-origin:0 50%}.anime #b1{transform-origin:100% 50%}
+.anime .battant>span{animation:leve 1.3s var(--ease) .15s backwards}
+.anime #b1>span{animation-delay:.28s}
+@keyframes leve{from{transform:translateY(115%) rotate(5deg)}}
+
+.m{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .03em .2em;margin:-.1em -.03em -.2em}
+.m>span{display:inline-block;transform-origin:0 100%}
+.anime [data-mots] .m>span{transform:translateY(118%) rotate(7deg);transition:transform 1.1s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.anime [data-mots].vu .m>span{transform:none}
+
+/* Le film passe au-dessus de la feuille et se réduit jusqu'à la photo du salon */
+.anime .piste{z-index:3;pointer-events:none}
+.anime .scene{pointer-events:auto;will-change:clip-path}
+.anime .scene canvas{transform-origin:0 0;will-change:transform}
+
+.anime .tresse{height:calc(var(--vh,100vh)*3.1);padding:0}
+.anime .tresse-scene{position:sticky;top:0;height:var(--vh,100vh);overflow:hidden}
+.anime .tresse h2{position:absolute;left:var(--marge);right:var(--marge);top:calc(var(--nav) + clamp(20px,6vh,72px))}
+.anime .tresse canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+
+.cartes{position:relative}
+.anime .carte{will-change:transform}
+.photo img{transition:scale .9s var(--ease)}
+.carte:hover .photo img,.carte:focus-within .photo img{scale:1.06}
+
+.anime .ticket li.neuf{animation:imprime .7s steps(14) both}
+@keyframes imprime{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+.anime #horaires th,.anime #horaires td{opacity:0;transition:opacity .7s,transform .9s var(--ease);transition-delay:calc(var(--i)*60ms)}
+.anime #horaires th{transform:translateX(-20px)}.anime #horaires td{transform:translateX(20px)}
+.anime #horaires.vu th,.anime #horaires.vu td{opacity:1;transform:none}
+
+@media(orientation:portrait){.anime .tresse h2{right:auto;width:58%;font-size:clamp(3rem,15.5vw,8.5rem)}}
+@media(prefers-reduced-motion:reduce){.photo img{transition:none}.carte:hover .photo img,.carte:focus-within .photo img{scale:none}}
+.anime .carte h3,.anime .carte p{opacity:var(--texte,1)}
+@media(max-height:480px){.anime .tresse h2{font-size:3.4rem;top:calc(var(--nav) + 10px)}}

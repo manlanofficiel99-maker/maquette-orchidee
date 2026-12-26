@@ -138,8 +138,10 @@ function rendre(y) {
   const p = clamp(y / WALK);
   dessiner(p);
   const debutE = 1 - clamp((p - .06) / .12), seuil = fenetre(p, .24, .32, .46, .54), fin = clamp((p - .9) / .09);
-  montre($('e0'), debutE); montre($('indice'), debutE); montre($('e1'), seuil); montre($('e2'), fin);
-  $('ombre').style.opacity = Math.max(debutE, seuil * .8, fin);
+  // Avec motion.js, le film se réduit jusqu'à la photo du salon : ses textes s'effacent d'abord.
+  const sortie = window.mouvement ? clamp((y - WALK - HOLD) / (VH * .18)) : 0;
+  montre($('e0'), window.mouvement ? 1 - clamp((p - .12) / .06) : debutE); montre($('indice'), debutE); montre($('e1'), seuil); montre($('e2'), fin * (1 - sortie));
+  $('ombre').style.opacity = Math.max(debutE, seuil * .8, fin) * (1 - sortie);
   if (!doux) for (const f of photos) {
     const r = f.getBoundingClientRect();
     if (r.bottom > 0 && r.top < VH) f.firstElementChild.style.setProperty('--py', (-clamp((VH - r.top) / (VH + r.height)) * 10.7).toFixed(2) + '%');
@@ -149,6 +151,7 @@ function rendre(y) {
   let ici = null;
   for (const l of liens) if (document.querySelector(l.getAttribute('href')).getBoundingClientRect().top < VH * .45) ici = !ici || document.querySelector(l.getAttribute('href')).getBoundingClientRect().top > document.querySelector(ici.getAttribute('href')).getBoundingClientRect().top ? l : ici;
   for (const l of liens) l === ici ? l.setAttribute('aria-current', 'location') : l.removeAttribute('aria-current');
+  if (window.mouvement) window.mouvement(y, p);
 }
 function boucle(t) { if (lenis) lenis.raf(t); rendre(scrollY); requestAnimationFrame(boucle); }
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }), { threshold: .15 });
@@ -185,9 +188,11 @@ function message() {
   const n = $('prenom').value.trim();
   return `Bonjour L'Orchidée, ${n ? `je suis ${n}. J` : 'j'}e souhaite un rendez-vous ${leJour().nom.toLowerCase()} à ${$('heure').value} pour : ${choisis().join(', ')}. Merci de me confirmer.`;
 }
+let imprimes = [];
 function ticketMaj() {
   const l = choisis();
-  $('t-soins').replaceChildren(...(l.length ? l : ['Choisissez un soin']).map(s => { const li = document.createElement('li'); li.textContent = s; return li; }));
+  $('t-soins').replaceChildren(...(l.length ? l : ['Choisissez un soin']).map(s => { const li = document.createElement('li'); li.textContent = s; if (l.length && !imprimes.includes(s)) li.className = 'neuf'; return li; }));
+  imprimes = l;
   $('t-jour').textContent = leJour().nom; $('t-heure').textContent = $('heure').value;
   if (l.length) erreur('');
 }
