@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L’Orchidée Ouaga 2000 · Coiffure et esthétique à Ouagadougou</title>
+<meta name="description" content="Coiffure, tresses, manucure, pédicure et soins à Ouaga 2000, avenue Ousmane Sembène. Entrez dans le salon et préparez votre rendez-vous.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/rue.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="evite" href="#soins">Aller au contenu</a>
+<header class="nav" id="nav">
+  <a class="marque" href="#entree" data-go aria-label="L’Orchidée, accueil">L’Orchidée</a>
+  <nav class="menu" id="menu" aria-label="Menu principal">
+    <button class="ferme" id="ferme" type="button" aria-label="Fermer le menu">×</button>
+    <a href="#salon" data-go>Le salon</a>
+    <a href="#soins" data-go>Les soins</a>
+    <a href="#infos" data-go>Horaires et accès</a>
+    <a class="btn plein" href="#rdv" data-go>Rendez-vous</a>
+  </nav>
+  <button class="ouvre" id="ouvre" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
+</header>
+
+<div class="piste" id="entree">
+  <div class="scene" id="scene">
+    <canvas id="film" role="img" aria-label="Visite filmée : de la rue jusqu’à la salle d’accueil du salon"></canvas>
+    <div class="ombre" id="ombre"></div>
+    <div class="etape rue" id="e0">
+      <h1>Poussez la&nbsp;porte.</h1>
+      <p>Coiffure et esthétique à Ouaga&nbsp;2000</p>
+    </div>
+    <p class="indice" id="indice">Faites défiler pour entrer
+      <svg viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l12 10L26 2"/></svg></p>
+    <p class="etape seuil" id="e1">Avenue Ousmane Sembène</p>
+    <div class="etape fin" id="e2">
+      <p class="gros">Votre place vous attend.</p>
+      <div class="actions"><a class="btn plein" href="#rdv" data-go>Prendre rendez-vous</a><a class="btn clair" href="#soins" data-go>Voir les soins</a></div>
+    </div>
+  </div>
+</div>
+
+<main class="feuille" id="feuille">
+  <section class="salon" id="salon">
+    <div class="salon-texte rv">
+      <h2>Un institut clair, une orchidée sur la table, et du temps pour vous.</h2>
+      <p>On s’installe sur la banquette, on passe au bac, puis au fauteuil. À L’Orchidée, la coiffure et l’esthétique se partagent la même adresse, à Ouaga&nbsp;2000.</p>
+      <a class="btn contour" href="#infos" data-go>Trouver le salon</a>
+    </div>
+    <img class="rv" src="assets/accueil.webp" width="720" height="960" loading="lazy" alt="La salle d’accueil : banquette noire, table en verre et orchidée magenta">
+  </section>
+
+  <section class="soins" id="soins">
+    <h2 class="rv">Choisissez votre soin</h2>
+    <p class="sous rv">Touchez un soin pour l’ajouter à votre demande de rendez-vous.</p>
+    <div class="cartes">
+      <article class="carte"><div class="photo"><img src="assets/bacs.webp" width="1170" height="1253" loading="lazy" alt="Les deux bacs à shampoing du salon"></div><h3><a href="#rdv" data-soin="Tresses">Coiffure et tresses</a></h3><p>Tresses, shampoing et après-shampoing.</p></article>
+      <article class="carte"><div class="photo"><img src="assets/mains.webp" width="828" height="796" loading="lazy" alt="Mains aux ongles vernis gris clair"></div><h3><a href="#rdv" data-soin="Manucure">Manucure et pédicure</a></h3><p>Mains et pieds soignés.</p></article>
+      <article class="carte"><div class="photo"><img src="assets/ongles.webp" width="1024" height="720" loading="lazy" alt="Mains aux ongles vernis brun foncé"></div><h3><a href="#rdv" data-soin="Vernis semi-permanent">Vernis semi-permanent</a></h3><p>Une couleur qui tient.</p></article>
+      <article class="carte"><div class="photo"><img src="assets/soin.webp" width="1170" height="1360" loading="lazy" alt="Table de soin préparée avec serviettes et pétales"></div><h3><a href="#rdv" data-soin="Soin visage ou corps">Soins visage et corps</a></h3><p>En cabine, sur table de soin.</p></article>
+    </div>
+  </section>
+
+  <section class="rdv" id="rdv">
+    <form id="form" novalidate>
+      <h2>Préparez votre rendez-vous</h2>
+      <p class="sous">Le salon confirme ensuite avec vous. Rien n’est réservé avant sa réponse.</p>
+      <fieldset id="fs-soins" aria-describedby="err-soins"><legend>Vos soins (obligatoire)</legend><div class="puces" id="p-soins"></div><p class="erreur" id="err-soins" role="alert"></p></fieldset>
+      <fieldset><legend>Le jour</legend><div class="puces" id="p-jours"></div></fieldset>
+      <div class="duo">
+        <div><label for="heure">L’heure</label><select id="heure" name="heure"></select></div>
+        <div><label for="prenom">Votre prénom (facultatif)</label><input id="prenom" name="prenom" type="text" maxlength="40" autocomplete="given-name"></div>
+      </div>
+      <button class="btn plein large" id="envoi" type="submit">Envoyer par WhatsApp</button>
+      <div class="autres"><a class="btn contour" id="appel" href="tel:+22676166668">Appeler le 76 16 66 68</a><button class="btn contour" id="copie" type="button">Copier le message</button></div>
+      <p class="etat" id="etat" role="status"></p>
+    </form>
+    <div class="ticket-zone" aria-hidden="true">
+      <div class="fente"></div>
+      <div class="ticket"><p class="t-nom">L’Orchidée</p><p class="t-sous">Ouaga 2000</p><hr><ul id="t-soins"></ul><hr><p class="t-l"><span>Jour</span><b id="t-jour"></b></p><p class="t-l"><span>Heure</span><b id="t-heure"></b></p><p class="t-note">À confirmer par le salon</p></div>
+    </div>
+  </section>
+
+  <section class="infos" id="infos">
+    <div>
+      <h2>Horaires et accès</h2>
+      <p class="statut" id="statut"></p>
+      <p class="adresse">Avenue Ousmane Sembène, Ouaga&nbsp;2000<br>Ouagadougou, Burkina Faso</p>
+      <div class="actions"><a class="btn plein" href="https://www.google.com/maps/dir/?api=1&amp;destination=12.3086314,-1.4933233" target="_blank" rel="noopener noreferrer">Ouvrir l’itinéraire</a></div>
+    </div>
+    <table><caption class="cache">Horaires d’ouverture</caption><tbody id="horaires">
+      <tr data-j="1"><th scope="row">Lundi</th><td>Fermé</td></tr>
+      <tr data-j="2"><th scope="row">Mardi</th><td>9 h à 21 h</td></tr>
+      <tr data-j="3"><th scope="row">Mercredi</th><td>9 h à 21 h</td></tr>
+      <tr data-j="4"><th scope="row">Jeudi</th><td>9 h à 21 h</td></tr>
+      <tr data-j="5"><th scope="row">Vendredi</th><td>9 h à 21 h</td></tr>
+      <tr data-j="6"><th scope="row">Samedi</th><td>9 h à 21 h</td></tr>
+      <tr data-j="0"><th scope="row">Dimanche</th><td>12 h à 21 h</td></tr>
+    </tbody></table>
+  </section>
+
+  <footer>
+    <p class="marque">L’Orchidée</p>
+    <nav aria-label="Plan du site"><h3>Le site</h3><a href="#salon" data-go>Le salon</a><a href="#soins" data-go>Les soins</a><a href="#rdv" data-go>Rendez-vous</a></nav>
+    <nav aria-label="Contact"><h3>Contact</h3><a href="tel:+22676166668">76 16 66 68</a><a href="#infos" data-go>Horaires et accès</a></nav>
+    <p class="legal">Maquette de démonstration non officielle, proposée à L’Orchidée. [Mentions légales à compléter]<br>Le film d’entrée est une reconstitution réalisée à partir de photos du salon.</p>
+  </footer>
+</main>
+<script src="js/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

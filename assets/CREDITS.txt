@@ -1,0 +1,5 @@
+Moteur de défilement et gabarit : Motionsites-AI/barbershop-walk-in (licence MIT).
+lenis 1.1.13 (MIT), mp4box.js 0.5.2 (BSD-3-Clause).
+Polices : Bricolage Grotesque (SIL OFL 1.1), Kaushan Script (SIL OFL 1.1).
+Photos : fiche Google Maps « L’Orchidée Ouaga 2000 ». Elles appartiennent à leurs auteurs.
+Film d’entrée : reconstitution générée par IA à partir de deux de ces photos.
