@@ -8,3 +8,4 @@ Voir le site : https://manlanofficiel99-maker.github.io/maquette-orchidee/
 - Textes affichés : `index.html`
 - Le site doit être servi par un serveur web : le film ne se lance pas en ouvrant le fichier directement.
 - Crédits et licences : `assets/CREDITS.txt`
+- Après chaque modification du CSS ou du JavaScript, augmenter le `?v=` des liens dans `index.html` : sinon les visiteurs récents gardent l’ancienne version quelques minutes.
